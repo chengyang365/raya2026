@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sambutan Hari Raya Aidilfitri | 开斋节庆典 - SJK(C) Ladang Grisek</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+            color: #fff;
+            overflow-x: hidden;
+            padding-bottom: 3rem; /* 预留给底部公告栏的空间 */
+        }
+        h1, h2, .raya-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .pattern-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 0l20 20-20 20L0 20z" fill="rgba(252,211,77,0.05)"/></svg>');
+            z-index: -1;
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 1.5rem;
+            width: 2px;
+            background: #fbbf24;
+            z-index: 0;
+        }
+        .modal-show { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .modal-hide { animation: popOut 0.3s ease-in forwards; }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes popOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.9); }
+        }
+        .ketupat {
+            width: 100px; height: 100px;
+            background: #fbbf24;
+            transform: rotate(45deg);
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        /* 跑马灯动画 */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+        .animate-marquee {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee {
+            animation-play-state: paused; /* 鼠标悬停时暂停 */
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative flex flex-col items-center justify-center p-4 lg:p-8">
+
+    <!-- 背景装饰 -->
+    <div class="pattern-overlay"></div>
+    <div class="ketupat top-10 left-10"></div>
+    <div class="ketupat bottom-20 right-10"></div>
+    <div class="ketupat top-40 right-20" style="width: 60px; height: 60px;"></div>
+
+    <!-- 主容器 -->
+    <div class="w-full max-w-7xl z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start mt-4 lg:mt-0">
+        
+        <!-- 左侧：标题、控制按钮与 YouTube 播放器 -->
+        <div class="xl:col-span-5 text-center xl:text-left space-y-5">
+            <div>
+                <div class="inline-block bg-yellow-500 text-green-900 px-5 py-2 rounded-full text-sm font-bold tracking-widest shadow-lg">
+                    1 APRIL 2026 (RABU) <span class="mx-2">|</span> 4月1日 (星期三)
+                </div>
+                <!-- 实时时钟 -->
+                <div id="live-clock" class="text-4xl md:text-5xl font-mono font-bold text-yellow-300 drop-shadow-md mt-4 tracking-wider">
+                    00:00:00 AM
+                </div>
+            </div>
+            
+            <div>
+                <h1 class="text-5xl md:text-6xl font-bold text-yellow-400 raya-font leading-tight drop-shadow-lg mb-2">
+                    Selamat Hari Raya Aidilfitri
+                </h1>
+                <h2 class="text-3xl md:text-4xl font-bold text-yellow-200 drop-shadow-md mb-4 font-sans">
+                    开斋节庆典
+                </h2>
+                <h3 class="text-xl md:text-2xl text-green-100 font-semibold drop-shadow-md">
+                    SJK (C) Ladang Grisek<br><span class="text-lg text-green-200">新廊华小</span>
+                </h3>
+            </div>
+            
+            <p class="text-green-100 text-base max-w-md mx-auto xl:mx-0 mt-4 bg-black/20 p-4 rounded-xl border border-white/10 backdrop-blur-sm">
+                Maaf Zahir dan Batin. Semoga perayaan tahun ini membawa kegembiraan dan keberkatan kepada semua murid dan guru.<br>
+                <span class="text-sm text-green-300 mt-2 block">祝贺大家开斋节快乐。愿今年的庆典为所有师生带来欢乐与祝福。</span>
+            </p>
+
+            <!-- 教师控制按钮区 -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center xl:justify-start">
+                <button onclick="toggleYoutube()" id="btn-yt" class="bg-red-600 hover:bg-red-700 border border-red-500 text-white px-5 py-3 rounded-xl shadow-lg transition flex flex-col items-center justify-center gap-1 font-bold min-w-[160px]">
+                    <div class="flex items-center gap-2"><i class="fab fa-youtube text-xl"></i> Mainkan Video</div>
+                    <span class="text-xs font-normal opacity-90">播放节庆影片</span>
+                </button>
+                <button onclick="togglePolling()" id="btn-poll" class="bg-yellow-500 hover:bg-yellow-400 text-green-900 px-5 py-3 rounded-xl shadow-lg transition flex flex-col items-center justify-center gap-1 font-bold min-w-[160px]">
+                    <div class="flex items-center gap-2"><i class="fas fa-satellite-dish"></i> Terima Makluman</div>
+                    <span class="text-xs font-normal opacity-90">准备接收通告</span>
+                </button>
+            </div>
+            <p id="poll-status" class="text-sm text-yellow-300 hidden font-medium">
+                <i class="fas fa-circle-notch fa-spin mr-1"></i> Sedang menyemak makluman... (系统正在监听全校通告)
+            </p>
+
+            <!-- YouTube 播放器容器 -->
+            <div id="youtube-container" class="hidden w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-yellow-500/50 mt-6 relative bg-black">
+            </div>
+        </div>
+
+        <!-- 右侧：活动流程表 -->
+        <div class="xl:col-span-7 bg-white/10 backdrop-blur-md border border-white/20 p-6 md:p-8 rounded-3xl shadow-2xl relative">
+            <div class="text-center border-b border-white/20 pb-4 mb-6">
+                <h3 class="text-3xl font-bold text-yellow-400 raya-font">Atur Cara Majlis</h3>
+                <h4 class="text-xl text-yellow-200 font-bold tracking-widest mt-1">庆典流程表</h4>
+            </div>
+            
+            <div class="relative timeline-line space-y-6">
+                <!-- 流程 1 (07:00=420分, 08:10=490分) -->
+                <div class="timeline-item relative pl-14 group" data-start="420" data-end="490">
+                    <div class="timeline-dot absolute left-0 top-1 w-7 h-7 bg-yellow-400 rounded-full border-4 border-green-900 z-10 flex items-center justify-center shadow-lg transition-transform group-hover:scale-125">
+                        <div class="active-indicator hidden w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></div>
+                    </div>
+                    <div class="timeline-content bg-white/95 text-green-900 p-4 rounded-xl shadow-md transform transition group-hover:-translate-y-1 group-hover:shadow-xl duration-300">
+                        <div class="font-bold text-yellow-700 mb-2 flex items-center"><i class="far fa-clock mr-2 text-lg"></i> 7.00 pagi - 8.10 pagi</div>
+                        <p class="font-bold text-lg leading-tight mb-1">Murid menjalankan aktiviti seni Kad & Sampul Raya di kelas</p>
+                        <p class="text-green-700 font-medium text-sm">学生在课室进行开斋节贺卡与青包袋制作活动</p>
+                    </div>
+                </div>
+
+                <!-- 流程 2 (08:10=490分, 09:30=570分) -->
+                <div class="timeline-item relative pl-14 group" data-start="490" data-end="570">
+                    <div class="timeline-dot absolute left-0 top-1 w-7 h-7 bg-yellow-400 rounded-full border-4 border-green-900 z-10 flex items-center justify-center shadow-lg transition-transform group-hover:scale-125">
+                        <div class="active-indicator hidden w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></div>
+                    </div>
+                    <div class="timeline-content bg-white/95 text-green-900 p-4 rounded-xl shadow-md transform transition group-hover:-translate-y-1 group-hover:shadow-xl duration-300">
+                        <div class="font-bold text-yellow-700 mb-2 flex items-center"><i class="far fa-clock mr-2 text-lg"></i> 8.10 pagi - 9:30 pagi</div>
+                        <p class="font-bold text-lg leading-tight mb-1">Semua murid turun ke dewan untuk menyaksikan pertandingan Fesyen Show Raya</p>
+                        <p class="text-green-700 font-medium text-sm">全体学生到礼堂观赏开斋节服装秀比赛</p>
+                    </div>
+                </div>
+
+                <!-- 流程 3 (09:30=570分, 10:45=645分) -->
+                <div class="timeline-item relative pl-14 group" data-start="570" data-end="645">
+                    <div class="timeline-dot absolute left-0 top-1 w-7 h-7 bg-yellow-400 rounded-full border-4 border-green-900 z-10 flex items-center justify-center shadow-lg transition-transform group-hover:scale-125">
+                        <div class="active-indicator hidden w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></div>
+                    </div>
+                    <div class="timeline-content bg-white/95 text-green-900 p-4 rounded-xl shadow-md transform transition group-hover:-translate-y-1 group-hover:shadow-xl duration-300">
+                        <div class="font-bold text-yellow-700 mb-2 flex items-center"><i class="far fa-clock mr-2 text-lg"></i> 9.30 pagi - 10.45 pagi</div>
+                        <p class="font-bold text-lg leading-tight mb-1">Rehat dan jamuan di kelas</p>
+                        <p class="text-green-700 font-medium text-sm">休息与班级茶会</p>
+                    </div>
+                </div>
+
+                <!-- 流程 4 (10:45=645分, 12:50=770分) -->
+                <div class="timeline-item relative pl-14 group" data-start="645" data-end="770">
+                    <div class="timeline-dot absolute left-0 top-1 w-7 h-7 bg-yellow-400 rounded-full border-4 border-green-900 z-10 flex items-center justify-center shadow-lg transition-transform group-hover:scale-125">
+                        <div class="active-indicator hidden w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></div>
+                    </div>
+                    <div class="timeline-content bg-white/95 text-green-900 p-4 rounded-xl shadow-md transform transition group-hover:-translate-y-1 group-hover:shadow-xl duration-300">
+                        <div class="font-bold text-yellow-700 mb-2 flex items-center"><i class="far fa-clock mr-2 text-lg"></i> 10.45 pagi - 12.50 tengah hari</div>
+                        <p class="font-bold text-lg leading-tight mb-1">Majlis Sambutan Hari Raya Aidilfitri di dewan</p>
+                        <p class="text-green-700 font-medium text-sm">礼堂开斋节庆典仪式</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部编辑公告栏 (Scrolling Marquee) -->
+    <div class="fixed bottom-0 left-0 w-full h-12 bg-green-900 text-yellow-300 z-30 flex shadow-[0_-4px_20px_rgba(0,0,0,0.3)] border-t-2 border-yellow-500">
+        <!-- 点击编辑按钮 -->
+        <button onclick="editMarquee()" class="bg-green-800 hover:bg-green-700 px-4 md:px-6 h-full font-bold flex items-center justify-center border-r-2 border-yellow-500 transition cursor-pointer z-40 group shrink-0" title="Klik untuk edit / 点击修改">
+            <i class="fas fa-bullhorn text-xl"></i>
+            <span class="ml-2 hidden md:inline">Info / 公告</span>
+            <i class="fas fa-edit ml-2 text-xs opacity-50 group-hover:opacity-100"></i>
+        </button>
+        <!-- 跑马灯滚动文字 -->
+        <div class="marquee-container flex-1 h-full relative cursor-default" title="Berhenti apabila tetikus diletakkan / 鼠标悬停可暂停滚动">
+            <div id="marquee-text" class="animate-marquee font-bold text-lg md:text-xl tracking-wide flex items-center h-full">
+                Selamat Hari Raya Aidilfitri! Maaf Zahir dan Batin. 祝新廊华小全体师生开斋节快乐！
+            </div>
+        </div>
+    </div>
+
+    <!-- 跑马灯编辑自定义弹窗 (Marquee Edit Modal) -->
+    <div id="marquee-edit-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden transform transition-all">
+            <div class="bg-green-800 text-white px-5 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg"><i class="fas fa-edit mr-2"></i>Edit Info / 修改跑马灯公告</h3>
+                <button onclick="closeMarqueeModal()" class="text-green-200 hover:text-white text-xl transition"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-6">
+                <label class="block text-sm font-bold text-gray-700 mb-2">Sila masukkan teks baharu / 请输入最新公告内容：</label>
+                <textarea id="marquee-input-text" rows="4" class="w-full border-gray-300 border p-3 rounded-lg focus:ring-2 focus:ring-green-500 outline-none resize-none bg-gray-50 text-gray-800 shadow-inner"></textarea>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button onclick="closeMarqueeModal()" class="px-5 py-2 text-gray-600 font-semibold hover:bg-gray-100 rounded-lg transition">Batal / 取消</button>
+                    <button onclick="saveMarqueeModal()" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg shadow transition">Simpan / 保存并发布</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局弹窗 (Notification Modal) -->
+    <div id="notif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-gradient-to-br from-green-50 to-white rounded-3xl w-full max-w-5xl border-[10px] border-yellow-400 shadow-[0_0_50px_rgba(250,204,21,0.5)] overflow-hidden text-center transform scale-95 opacity-0 transition-all duration-300">
+            <div class="bg-yellow-400 py-4 text-green-900 text-3xl font-bold raya-font tracking-wider shadow-md flex flex-col items-center justify-center">
+                <div class="flex items-center"><i class="fas fa-bell fa-shake mr-3"></i> PENGUMUMAN</div>
+                <div class="text-xl font-sans mt-1">最新通告</div>
+            </div>
+            <div class="p-10 md:p-20">
+                <!-- 通知内容 -->
+                <p id="notif-text" class="text-4xl md:text-6xl font-bold text-green-800 leading-tight whitespace-pre-wrap"></p>
+            </div>
+            <div class="bg-red-600 text-white py-4 font-bold animate-pulse text-lg tracking-wide flex flex-col md:flex-row justify-center items-center gap-2">
+                <span><i class="fas fa-exclamation-circle mr-1"></i> Sila beri perhatian dan ikut arahan guru.</span>
+                <span class="hidden md:inline">|</span>
+                <span>请老师与同学们注意并听从指示。</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部管理员入口 (齿轮) -->
+    <button onclick="toggleAdminPanel()" class="fixed bottom-16 right-4 bg-white/20 hover:bg-white/40 text-white p-4 rounded-full backdrop-blur-md shadow-lg transition z-40">
+        <i class="fas fa-cog text-2xl"></i>
+    </button>
+
+    <!-- 管理员控制面板 -->
+    <div id="admin-panel" class="fixed bottom-32 right-4 w-96 bg-white rounded-2xl shadow-2xl z-40 hidden overflow-hidden text-gray-800 border-2 border-green-700">
+        <div class="bg-green-800 text-white px-5 py-4 flex justify-between items-center">
+            <div>
+                <h4 class="font-bold text-lg"><i class="fas fa-cogs mr-2"></i>Tetapan & Admin</h4>
+                <p class="text-xs text-green-200">设置与管理员后台</p>
+            </div>
+            <button onclick="toggleAdminPanel()" class="text-green-200 hover:text-white text-xl"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="p-5 space-y-5 max-h-[70vh] overflow-y-auto bg-gray-50">
+            
+            <!-- 通知发送区 (由于各项配置已写死，直接显示核心发信功能) -->
+            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 shadow-sm">
+                <label class="block text-sm font-bold text-blue-800 mb-2">
+                    <i class="fas fa-broadcast-tower mr-1"></i> Hantar Makluman <br><span class="text-blue-600 text-xs font-normal ml-5">发送全校广播通告</span>
+                </label>
+                <textarea id="admin-msg" rows="4" placeholder="Contoh / 例如：&#10;Semua murid sila ke dewan.&#10;请全体同学到礼堂集合。" class="w-full border-blue-200 border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none bg-white text-sm shadow-inner mb-3"></textarea>
+                
+                <div class="flex gap-3">
+                    <button onclick="sendNotif()" id="btn-send" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-lg shadow-md font-bold text-sm transition flex flex-col items-center">
+                        <span>Hantar</span><span class="text-[10px] font-normal">发送弹窗</span>
+                    </button>
+                    <button onclick="clearNotif()" id="btn-clear" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-2.5 rounded-lg shadow-md font-bold text-sm transition flex flex-col items-center">
+                        <span>Batal</span><span class="text-[10px] font-normal">撤销全校弹窗</span>
+                    </button>
+                </div>
+                <p id="admin-log" class="text-xs text-center mt-3 h-4"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 全局状态 ---
+        let isVideoPlaying = false;
+        let isPolling = false;
+        let pollTimer = null;
+        let lastNotifId = null; 
+        
+        // 默认的开斋节 YouTube 播放列表 ID (已写死)
+        const DEFAULT_PLAYLIST = 'PLl5vOFn2uc8VDWGKIcBV8lpuUIW-cVCVC'; 
+        
+        // Google Apps Script 后端 API 链接 (已写死)
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbyJECT_DntHygLn7qSYJGOdCGJV-i9TNXRLFZ5VICzUvlSkQNHANImyD7mmUGdf2CwD9A/exec';
+
+        // 初始化
+        window.onload = () => {
+            const savedMarquee = localStorage.getItem('sjkc_raya_marquee');
+            
+            if(savedMarquee) {
+                document.getElementById('marquee-text').innerText = savedMarquee;
+            }
+
+            // 启动时钟与动态时间轴
+            updateClockAndTimeline();
+            setInterval(updateClockAndTimeline, 1000); // 每秒更新一次
+        };
+
+        // --- 实时时钟与动态时间轴控制 ---
+        function updateClockAndTimeline() {
+            const now = new Date();
+            
+            // 1. 更新时钟文字
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12;
+            h = h ? h : 12; // 将 0 转为 12
+            const timeString = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')} ${ampm}`;
+            document.getElementById('live-clock').innerText = timeString;
+
+            // 2. 更新动态时间轴 (高亮当前活动)
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                const start = parseInt(item.getAttribute('data-start'));
+                const end = parseInt(item.getAttribute('data-end'));
+                const contentBox = item.querySelector('.timeline-content');
+                const activeIndicator = item.querySelector('.active-indicator');
+                
+                // 判断当前时间是否落在该活动的区间内
+                if (currentMinutes >= start && currentMinutes < end) {
+                    // 正在进行中：添加高亮特效
+                    contentBox.classList.add('ring-4', 'ring-yellow-400', 'bg-yellow-50', 'scale-105', 'z-20');
+                    contentBox.classList.remove('bg-white/95');
+                    activeIndicator.classList.remove('hidden'); // 显示闪烁红点
+                } else {
+                    // 未开始或已结束：恢复常态
+                    contentBox.classList.remove('ring-4', 'ring-yellow-400', 'bg-yellow-50', 'scale-105', 'z-20');
+                    contentBox.classList.add('bg-white/95');
+                    activeIndicator.classList.add('hidden'); // 隐藏红点
+                }
+            });
+        }
+
+        // --- 跑马灯公告编辑 (使用自定义弹窗) ---
+        function editMarquee() {
+            const el = document.getElementById('marquee-text');
+            const currentText = localStorage.getItem('sjkc_raya_marquee') || el.innerText;
+            
+            // 将当前文字填入文本框并显示弹窗
+            document.getElementById('marquee-input-text').value = currentText.trim();
+            const modal = document.getElementById('marquee-edit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMarqueeModal() {
+            const modal = document.getElementById('marquee-edit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveMarqueeModal() {
+            const newText = document.getElementById('marquee-input-text').value.trim();
+            if(newText !== "") {
+                const el = document.getElementById('marquee-text');
+                el.innerText = newText;
+                localStorage.setItem('sjkc_raya_marquee', newText);
+                
+                // 重置跑马灯动画以立即生效
+                el.style.animation = 'none';
+                el.offsetHeight; /* trigger reflow */
+                el.style.animation = null; 
+            }
+            closeMarqueeModal();
+        }
+
+        // --- YouTube 播放器控制 ---
+        function toggleYoutube() {
+            const container = document.getElementById('youtube-container');
+            const btn = document.getElementById('btn-yt');
+            
+            // 直接使用写死的 Playlist ID
+            const playlistId = DEFAULT_PLAYLIST;
+
+            if(!isVideoPlaying) {
+                container.innerHTML = `
+                    <iframe 
+                        width="100%" 
+                        height="100%" 
+                        src="https://www.youtube.com/embed/videoseries?list=${playlistId}&autoplay=1&rel=0&loop=1" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        class="absolute top-0 left-0 w-full h-full">
+                    </iframe>
+                `;
+                container.classList.remove('hidden');
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2"><i class="fas fa-stop text-xl"></i> Hentikan Video</div>
+                    <span class="text-xs font-normal opacity-90">停止播放</span>
+                `;
+                btn.classList.replace('bg-red-600', 'bg-gray-700');
+                btn.classList.replace('hover:bg-red-700', 'hover:bg-gray-800');
+                btn.classList.replace('border-red-500', 'border-gray-600');
+            } else {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2"><i class="fab fa-youtube text-xl"></i> Mainkan Video</div>
+                    <span class="text-xs font-normal opacity-90">播放节庆影片</span>
+                `;
+                btn.classList.replace('bg-gray-700', 'bg-red-600');
+                btn.classList.replace('hover:bg-gray-800', 'hover:bg-red-700');
+                btn.classList.replace('border-gray-600', 'border-red-500');
+            }
+            isVideoPlaying = !isVideoPlaying;
+        }
+
+        // --- 接收端：轮询控制 ---
+        function togglePolling() {
+            const btn = document.getElementById('btn-poll');
+            const status = document.getElementById('poll-status');
+            
+            // 使用写死的后端 URL
+            const gasUrl = GAS_URL;
+
+            if(isPolling) {
+                clearInterval(pollTimer);
+                isPolling = false;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2"><i class="fas fa-satellite-dish"></i> Terima Makluman</div>
+                    <span class="text-xs font-normal opacity-90">准备接收通告</span>
+                `;
+                btn.classList.replace('bg-green-600', 'bg-yellow-500');
+                btn.classList.replace('hover:bg-green-700', 'hover:bg-yellow-400');
+                btn.classList.replace('text-white', 'text-green-900');
+                status.classList.add('hidden');
+                closeModal();
+            } else {
+                isPolling = true;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2"><i class="fas fa-stop-circle"></i> Berhenti</div>
+                    <span class="text-xs font-normal opacity-90">停止接收通告</span>
+                `;
+                btn.classList.replace('bg-yellow-500', 'bg-green-600');
+                btn.classList.replace('hover:bg-yellow-400', 'hover:bg-green-700');
+                btn.classList.replace('text-green-900', 'text-white');
+                status.classList.remove('hidden');
+                
+                checkNotification(gasUrl);
+                pollTimer = setInterval(() => checkNotification(gasUrl), 5000);
+            }
+        }
+
+        // --- 向服务器查询最新通告 ---
+        async function checkNotification(url) {
+            try {
+                const res = await fetch(`${url}?action=get`);
+                const data = await res.json();
+                
+                if (data.success && data.notification) {
+                    const notif = data.notification;
+                    if (notif.id !== lastNotifId) {
+                        showModal(notif.message);
+                        lastNotifId = notif.id;
+                    }
+                } else {
+                    if (lastNotifId !== null) {
+                        closeModal();
+                        lastNotifId = null;
+                    }
+                }
+            } catch (err) {
+                console.error("Ralat Polling / 轮询错误:", err);
+            }
+        }
+
+        // --- 显示/隐藏弹窗 ---
+        function showModal(msg) {
+            const modal = document.getElementById('notif-modal');
+            document.getElementById('notif-text').innerText = msg;
+            modal.classList.remove('hidden');
+            modal.classList.remove('modal-hide');
+            modal.classList.add('flex');
+            modal.querySelector('div').classList.add('modal-show');
+            modal.querySelector('div').classList.remove('opacity-0', 'scale-95');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('notif-modal');
+            if(!modal.classList.contains('hidden')) {
+                const inner = modal.querySelector('div');
+                inner.classList.remove('modal-show');
+                inner.classList.add('modal-hide');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    inner.classList.remove('modal-hide');
+                    inner.classList.add('opacity-0', 'scale-95');
+                }, 300);
+            }
+        }
+
+        // --- 管理员操作 ---
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function setAdminLog(msg, isError=false) {
+            const log = document.getElementById('admin-log');
+            log.innerText = msg;
+            log.className = `text-xs text-center mt-3 font-bold ${isError ? 'text-red-600' : 'text-green-600'}`;
+            setTimeout(() => log.innerText='', 4000);
+        }
+
+        async function sendNotif() {
+            // 使用写死的后端 URL
+            const url = GAS_URL;
+            const msg = document.getElementById('admin-msg').value.trim();
+            if(!msg) return alert("Sila isi mesej / 请填写通告内容");
+
+            const btn = document.getElementById('btn-send');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin text-xl"></i>';
+            btn.disabled = true;
+
+            try {
+                const fetchUrl = `${url}?action=send&message=${encodeURIComponent(msg)}`;
+                const res = await fetch(fetchUrl);
+                const data = await res.json();
+                if(data.success) {
+                    setAdminLog("✅ Makluman berjaya dihantar! / 通告已成功发送！");
+                    document.getElementById('admin-msg').value = '';
+                } else {
+                    setAdminLog("❌ Gagal dihantar / 发送失败", true);
+                }
+            } catch (err) {
+                setAdminLog("❌ Ralat Rangkaian / 网络错误", true);
+            } finally {
+                btn.innerHTML = '<span>Hantar</span><span class="text-[10px] font-normal">发送弹窗</span>';
+                btn.disabled = false;
+            }
+        }
+
+        async function clearNotif() {
+            // 使用写死的后端 URL
+            const url = GAS_URL;
+
+            const btn = document.getElementById('btn-clear');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin text-xl"></i>';
+            btn.disabled = true;
+
+            try {
+                const fetchUrl = `${url}?action=clear`;
+                const res = await fetch(fetchUrl);
+                const data = await res.json();
+                if(data.success) {
+                    setAdminLog("✅ Makluman ditarik balik. / 通告已撤销，弹窗自动关闭。");
+                }
+            } catch (err) {
+                setAdminLog("❌ Ralat Rangkaian / 网络错误", true);
+            } finally {
+                btn.innerHTML = '<span>Batal</span><span class="text-[10px] font-normal">撤销全校弹窗</span>';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
