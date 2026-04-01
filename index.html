@@ -112,7 +112,7 @@
             </p>
 
             <!-- 教师控制按钮区 -->
-            <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center xl:justify-start">
+            <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3 justify-center xl:justify-start">
                 <button onclick="toggleYoutube()" id="btn-yt" class="bg-red-600 hover:bg-red-700 border border-red-500 text-white px-5 py-3 rounded-xl shadow-lg transition flex flex-col items-center justify-center gap-1 font-bold min-w-[160px]">
                     <div class="flex items-center gap-2"><i class="fab fa-youtube text-xl"></i> Mainkan Video</div>
                     <span class="text-xs font-normal opacity-90">播放节庆影片</span>
@@ -120,6 +120,10 @@
                 <button onclick="togglePolling()" id="btn-poll" class="bg-yellow-500 hover:bg-yellow-400 text-green-900 px-5 py-3 rounded-xl shadow-lg transition flex flex-col items-center justify-center gap-1 font-bold min-w-[160px]">
                     <div class="flex items-center gap-2"><i class="fas fa-satellite-dish"></i> Terima Makluman</div>
                     <span class="text-xs font-normal opacity-90">准备接收通告</span>
+                </button>
+                <button onclick="enterBackdropMode()" class="bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white px-5 py-3 rounded-xl shadow-lg transition flex flex-col items-center justify-center gap-1 font-bold min-w-[160px]">
+                    <div class="flex items-center gap-2"><i class="fas fa-camera text-xl"></i> Latar Belakang</div>
+                    <span class="text-xs font-normal opacity-90">设为拍照背景板</span>
                 </button>
             </div>
             <p id="poll-status" class="text-sm text-yellow-300 hidden font-medium">
@@ -221,6 +225,32 @@
                     <button onclick="saveMarqueeModal()" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg shadow transition">Simpan / 保存并发布</button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- 拍照背景板 (Photo Backdrop Overlay) -->
+    <div id="photo-backdrop" onclick="exitBackdropMode()" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#022c22] text-center cursor-pointer overflow-hidden">
+        <div class="pattern-overlay"></div>
+        <div class="ketupat top-16 left-16 scale-150 opacity-20"></div>
+        <div class="ketupat bottom-24 right-16 scale-150 opacity-20"></div>
+        
+        <div class="z-10 transform transition-transform duration-700 animate-[popIn_0.5s_ease-out]">
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold text-yellow-400 raya-font leading-tight drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] mb-6">
+                Selamat Hari Raya<br>Aidilfitri
+            </h1>
+            <h2 class="text-4xl md:text-6xl font-bold text-yellow-200 drop-shadow-xl mb-8 font-sans">
+                开斋节快乐
+            </h2>
+            <div class="w-32 h-1.5 bg-yellow-500 mx-auto mb-8 rounded-full opacity-80"></div>
+            <h3 class="text-3xl md:text-5xl text-white font-semibold drop-shadow-lg tracking-wider">
+                SJK (C) Ladang Grisek
+            </h3>
+            <h4 class="text-2xl md:text-4xl text-green-200 mt-4 tracking-widest font-bold">新廊华小</h4>
+        </div>
+
+        <div class="absolute bottom-10 text-green-300/60 text-sm md:text-base animate-pulse flex flex-col items-center">
+            <span><i class="fas fa-hand-pointer mr-2"></i>Ketik di mana-mana untuk kembali</span>
+            <span>点击屏幕任意处退出背景板</span>
         </div>
     </div>
 
@@ -375,6 +405,41 @@
                 el.style.animation = null; 
             }
             closeMarqueeModal();
+        }
+
+        // --- 拍照背景板控制 (Photo Backdrop) ---
+        function enterBackdropMode() {
+            const backdrop = document.getElementById('photo-backdrop');
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+            
+            // 尝试进入全屏模式以获得最佳无边框拍照效果
+            // 增加 catch 处理 Promise 拒绝异常，防止因浏览器权限政策引发崩溃
+            if (document.documentElement.requestFullscreen) {
+                let promise = document.documentElement.requestFullscreen();
+                if (promise !== undefined) {
+                    promise.catch(e => { 
+                        console.log("Fullscreen API error / 无法进入全屏模式 (受环境或权限限制):", e); 
+                    });
+                }
+            }
+        }
+
+        function exitBackdropMode() {
+            const backdrop = document.getElementById('photo-backdrop');
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+            
+            // 退出全屏模式
+            // 同样增加 catch 处理以保障代码安全运行
+            if (document.fullscreenElement && document.exitFullscreen) {
+                let promise = document.exitFullscreen();
+                if (promise !== undefined) {
+                    promise.catch(e => { 
+                        console.log("Exit Fullscreen API error / 无法退出全屏模式:", e); 
+                    });
+                }
+            }
         }
 
         // --- YouTube 播放器控制 ---
